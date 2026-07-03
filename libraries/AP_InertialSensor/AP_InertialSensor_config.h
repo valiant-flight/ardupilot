@@ -2,6 +2,7 @@
 
 #include <AP_HAL/AP_HAL_Boards.h>
 #include <AP_Logger/AP_Logger_config.h>
+#include <AP_SerialManager/AP_SerialManager_config.h>
 
 /**
    maximum number of INS instances available on this platform. If more
@@ -72,4 +73,8 @@
 
 #ifndef AP_INERTIALSENSOR_KILL_IMU_ENABLED
 #define AP_INERTIALSENSOR_KILL_IMU_ENABLED 1
+#endif
+
+#ifndef AP_INERTIALSENSOR_IMU118_ENABLED
+#define AP_INERTIALSENSOR_IMU118_ENABLED (AP_INERTIALSENSOR_ENABLED && AP_SERIALMANAGER_ENABLED)
 #endif

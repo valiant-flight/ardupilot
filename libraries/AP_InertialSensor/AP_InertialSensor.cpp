@@ -16,6 +16,7 @@
 #include <AP_AHRS/AP_AHRS_View.h>
 #include <AP_ExternalAHRS/AP_ExternalAHRS.h>
 #include <AP_GyroFFT/AP_GyroFFT.h>
+#include <AP_SerialManager/AP_SerialManager.h>
 #include <AP_Vehicle/AP_Vehicle_Type.h>
 #if !APM_BUILD_TYPE(APM_BUILD_Rover)
 #include <AP_Motors/AP_Motors_Class.h>
@@ -36,6 +37,7 @@
 #include "AP_InertialSensor_Invensensev2.h"
 #include "AP_InertialSensor_ADIS1647x.h"
 #include "AP_InertialSensor_ExternalAHRS.h"
+#include "AP_InertialSensor_IMU118.h"
 #include "AP_InertialSensor_Invensensev3.h"
 #include "AP_InertialSensor_NONE.h"
 #include "AP_InertialSensor_SCHA63T.h"
@@ -1179,6 +1181,15 @@ AP_InertialSensor::detect_backends(void)
     const int8_t serial_port = AP::externalAHRS().get_port(AP_ExternalAHRS::AvailableSensor::IMU);
     if (serial_port >= 0) {
         ADD_BACKEND(NEW_NOTHROW AP_InertialSensor_ExternalAHRS(*this, serial_port));
+    }
+#endif
+
+#if AP_INERTIALSENSOR_IMU118_ENABLED
+    {
+        const int8_t imu118_portnum = AP::serialmanager().find_portnum(AP_SerialManager::SerialProtocol_IMU118, 0);
+        if (imu118_portnum >= 0) {
+            ADD_BACKEND(NEW_NOTHROW AP_InertialSensor_IMU118(*this, AP::serialmanager().find_serial(AP_SerialManager::SerialProtocol_IMU118, 0), imu118_portnum));
+        }
     }
 #endif
 
