@@ -43,8 +43,8 @@ private:
     // IMU118 Data Frame Protocol (manual Table 3)
     static constexpr uint8_t FRAME_LEN = 34;
     static constexpr uint8_t FRAME_HEADER[3] = { 0xBD, 0xDB, 0x0A };
-    static constexpr uint32_t BAUDRATE = 230400;
-    static constexpr uint16_t OUTPUT_RATE_HZ = 200;
+    static constexpr uint32_t BAUDRATE = 921600;
+    static constexpr uint16_t OUTPUT_RATE_HZ = 400;
 
     // parse a complete, checksum-verified frame and publish samples
     void parse_frame(const uint8_t *frame);
